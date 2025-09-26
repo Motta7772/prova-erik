@@ -1,50 +1,18 @@
-// app/login.tsx
-import { View, TextInput, Button, Text, Image } from "react-native";
-import { useState } from "react";
+import { View, Text } from "react-native";
+import CustomButton from "../components/CustomButton";
+import { useRouter } from "expo-router";
 
-export default function LoginScreen() {
-  const [email, setEmail] = useState("");
-  const [senha, setSenha] = useState("");
+export default function Login() {
+  const router = useRouter();
 
   return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center", padding: 20, backgroundColor: "#fff" }}>
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <Text style={{ fontSize: 22, marginBottom: 20 }}>🔑 Tela de Login</Text>
       
-      {/* Ícone no topo */}
-      <Image
-        source={require('../assets/images/ICONE_APP.png')} // troque pelo nome certo da sua imagem
-        style={{ width: 100, height: 100, marginBottom: 30 }}
+      <CustomButton
+        title="Entrar"
+        onPress={() => router.push("/loginc")}
       />
-
-      <Text style={{ fontSize: 28, fontWeight: "bold", marginBottom: 30 }}>Login</Text>
-
-      <TextInput
-        placeholder="Email"
-        value={email}
-        onChangeText={setEmail}
-        style={{
-          width: "100%",
-          borderWidth: 1,
-          borderColor: "#ccc",
-          marginBottom: 15,
-          padding: 12,
-          borderRadius: 8,
-        }}
-      />
-      <TextInput
-        placeholder="Senha"
-        value={senha}
-        onChangeText={setSenha}
-        secureTextEntry
-        style={{
-          width: "100%",
-          borderWidth: 1,
-          borderColor: "#ccc",
-          marginBottom: 20,
-          padding: 12,
-          borderRadius: 8,
-        }}
-      />
-      <Button title="Entrar" onPress={() => alert("Login realizado!")} />
     </View>
   );
 }

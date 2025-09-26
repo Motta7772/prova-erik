@@ -6,11 +6,12 @@ export default function Layout() {
   return (
     <Drawer
       screenOptions={{
-        headerShown: true,
-        drawerActiveTintColor: "#6200EE", // cor da aba ativa
+        headerShown: true,             // header topo
+        drawerActiveTintColor: "#6200EE", 
         drawerLabelStyle: { fontSize: 16 },
       }}
     >
+      {/* Telas visíveis no Drawer */}
       <Drawer.Screen
         name="index"
         options={{
@@ -21,16 +22,7 @@ export default function Layout() {
           ),
         }}
       />
-      <Drawer.Screen
-        name="login"
-        options={{
-          drawerLabel: "Login",
-          title: "Login",
-          drawerIcon: ({ color, size }) => (
-            <Ionicons name="log-in-outline" size={size} color={color} />
-          ),
-        }}
-      />
+
       <Drawer.Screen
         name="musicas"
         options={{
@@ -41,6 +33,7 @@ export default function Layout() {
           ),
         }}
       />
+
       <Drawer.Screen
         name="podcast"
         options={{
@@ -50,7 +43,38 @@ export default function Layout() {
             <Ionicons name="mic" size={size} color={color} />
           ),
         }}
+
+        
       />
+
+      {/* Telas invisíveis no Drawer, mas com header */}
+      <Drawer.Screen
+        name="musica_player"
+        options={{
+          drawerItemStyle: { height: 0 }, // esconde do menu
+          title: "Player",                // título no header
+        }}
+      />
+
+      <Drawer.Screen
+        name="loginc"
+        options={{
+          drawerItemStyle: { height: 0 },
+          title: "Login",                 // título no header
+        }}
+      />
+
+      <Drawer.Screen
+        name="login"
+        options={{
+          drawerLabel: "Login",
+          title: "Login",
+          drawerIcon: ({ color, size }) => (
+            <Ionicons name="log-in" size={size} color={color} />
+          ),
+        }}
+      />
+
     </Drawer>
   );
 }
